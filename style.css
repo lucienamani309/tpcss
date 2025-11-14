@@ -3,6 +3,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
+  overflow: hidden;
 }
 
 /* HEADER */
@@ -20,18 +21,60 @@
   font-size: 1.3rem;
   color: #2b2b2b;
 }
+.nav {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+}
 
 .nav a {
   margin-left: 20px;
   text-decoration: none;
   color: #555;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nav a:hover {
-  color: #000;
+  color: #043b0b;
 }
-
+/*Style of search product bar*/
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #ccc;
+    border-radius: 25px;
+    /*padding: 4px 10px;*/
+    margin: auto;
+    
+} 
+.search-bar input{
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    outline: none;
+}
+.search-bar button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search-bar img {
+    width: 17px;
+    height: 17px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+.search-bar button:hover img {
+    opacity: 1;
+}
 /* BANNER */
 .banner {
     height: 200px;
@@ -108,6 +151,8 @@
   background-color: #ccc;
 }
 .btn-filt {
+    display: flex;
+  align-items: center;
   padding: 8px 12px;
   border-radius: 20px;
   border: 1px solid #ccc;
@@ -121,16 +166,21 @@
 }
 
 .products h2 {
-  text-align: center;
+  text-align: left;
   margin-bottom: 30px;
   font-size: 1.6rem;
   color: #222;
 }
 
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  /*display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));*/
   gap: 25px;
+  flex-wrap: wrap;
+  
 }
 
 /* PRODUCT CARD */
@@ -143,11 +193,14 @@
   padding: 20px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.08);
   text-align: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /*transition: transform 0.2s ease;*/
 }
 
 .card:hover {
-  transform: translateY(-5px);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px black;
+  /*transform: translateY(-5px);*/
 }
 
 .card img {
@@ -179,4 +232,160 @@
   font-size: 0.9rem;
   color: #f4b400;
   margin-bottom: 15px;
+}
+.ratting {
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 0;
+}
+.icon-star {
+    width: 16px;
+    height: 16px;
+}
+.picture {
+    width: 400px;
+    height: 350px; 
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+/* ----- FOOTER ----- */
+.footer {
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+  padding: 50px 20px 20px;
+  font-size: 0.95rem;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+  border-bottom: 2px solid #ff8c00;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.footer-section p, 
+.footer-section a {
+  color: #ccc;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.footer-section a:hover {
+  color: #ff8c00;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section img {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* 🔗 Réseaux sociaux */
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+  filter: invert(57%) sepia(84%) saturate(3308%) hue-rotate(10deg) brightness(103%) contrast(102%);
+}
+
+/* Ligne du bas */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin-bottom: 20px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+/* ---------- POINTS D'ARRÊT (breakpoints) ---------- */
+/* Tablettes et petits écrans larges */
+/*@media (min-width: 600px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 24px;
+  }
+  .nav { justify-content: flex-end; }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  /* passer à 2 colonnes pour produits */
+  /*.product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Écrans moyens (tablettes larges -> petit desktop) */
+/*@media (min-width: 900px) {
+  .container { padding: 0 32px; }
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .filters select { max-width: 220px; }
+}
+
+/* Desktop large */
+/*@media (min-width: 1200px) {
+  .header { padding: 18px 48px; }
+  .banner { padding: 60px 40px; }
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
 }
